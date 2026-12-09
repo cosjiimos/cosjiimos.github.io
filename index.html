@@ -667,8 +667,27 @@
       font-size: 14px;
     }
 
-    .news-block.news-top .news-item:nth-child(n+5) {
-      display: none;
+    .news-block.news-top .news-list {
+      height: 220px;
+      overflow-y: auto;
+      overscroll-behavior-y: contain;
+      scrollbar-gutter: stable;
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent-2) transparent;
+      padding-right: 12px;
+    }
+
+    .news-block.news-top .news-list:focus-visible {
+      outline: 1px solid var(--accent-2);
+      outline-offset: 4px;
+    }
+
+    @media (max-width: 600px) {
+      .news-block.news-top .news-item {
+        grid-template-columns: 72px minmax(0, 1fr);
+        gap: 10px;
+      }
+      .news-block.news-top .news-item .tag { display: none; }
     }
 
     .block-label {
@@ -1885,28 +1904,60 @@
 
         <div class="news-block news-top">
           <div class="block-label">— News &nbsp;·&nbsp; Recent</div>
-          <div class="news-list">
+          <div class="news-list" tabindex="0" role="region" aria-label="Recent news, scroll for more">
             <div class="news-item">
-              <span class="date">2026 · TBA</span>
-              <span><b>GenAlign</b> accepted to <i>Advanced Engineering Informatics</i> — visual knowledge graphs as
-                interactive substrates for property-aligned generative design 🎉</span>
+              <span class="date">2026 &middot; 11</span>
+              <span>Presented <a href="https://cosjiimos.github.io/CogChat/" target="_blank" rel="noopener"><b>CogChat</b></a> at <i>ACM UIST 2026</i>, Detroit.</span>
+              <span class="tag">talk</span>
+            </div>
+            <div class="news-item">
+              <span class="date">2026 &middot; 11</span>
+              <span>Attended UIST workshops on <a href="https://personalized.computer/uist-26/" target="_blank" rel="noopener"><b>Personalized Computing</b></a> and <a href="https://augmenting-dexterity.web.app/" target="_blank" rel="noopener"><b>Augmenting Human Dexterity</b></a>.</span>
+              <span class="tag">workshop</span>
+            </div>
+            <div class="news-item">
+              <span class="date">2026</span>
+              <span><a href="https://doi.org/10.1016/j.aei.2026.105165" target="_blank" rel="noopener"><b>GenAlign</b></a> in <i>Advanced Engineering Informatics</i>.</span>
               <span class="tag">paper</span>
             </div>
             <div class="news-item">
-              <span class="date">2026 · 08</span>
-              <span><b>CogChat</b> accepted to <i>ACM UIST 2026</i>, Detroit 🇺🇸 — knowledge graph-augmented
-                conversational AI for cognitive grounding in design generation 🎉</span>
+              <span class="date">2026</span>
+              <span><a href="https://doi.org/10.1080/10447318.2026.2739092" target="_blank" rel="noopener"><b>Creative Trace Mining</b></a> in <i>IJHCI</i>.</span>
               <span class="tag">paper</span>
             </div>
             <div class="news-item">
-              <span class="date">2026 · 03</span>
-              <span>Our paper on <b>sequential design actions as designer externalization</b> accepted to <i>CHI 2026
-                  Extended Abstracts</i> 🎉</span>
+              <span class="date">2026</span>
+              <span><b>Workflow-Net</b> received <i>The Best Research Paper Award</i>.</span>
+              <span class="tag">award</span>
+            </div>
+            <div class="news-item">
+              <span class="date">2026</span>
+              <span><b>GenPresso</b> won Global Design iT, Korea Color Award (RED), and <a href="https://nydigitalawards.com/winner-info.php?id=1142" target="_blank" rel="noopener">NY Design Award</a>.</span>
+              <span class="tag">award</span>
+            </div>
+            <div class="news-item">
+              <span class="date">2026 &middot; 09</span>
+              <span>Visual attribute knowledge graph patent registered; personal knowledge graph design patent filed.</span>
+              <span class="tag">patent</span>
+            </div>
+            <div class="news-item">
+              <span class="date">2026 &middot; 09</span>
+              <span>Teaching Fellow for <b>AIxDesignResearch</b> at Hanyang University.</span>
+              <span class="tag">teaching</span>
+            </div>
+            <div class="news-item">
+              <span class="date">2026 &middot; 04</span>
+              <span>Two display-panel screen designs registered.</span>
+              <span class="tag">patent</span>
+            </div>
+            <div class="news-item">
+              <span class="date">2026 &middot; 03</span>
+              <span><b>Sequential Design Actions as Designer Externalization</b> accepted to <i>CHI 2026 Extended Abstracts</i>.</span>
               <span class="tag">paper</span>
             </div>
             <div class="news-item">
-              <span class="date">2026 · 03</span>
-              <span>Attended <a href="https://sites.google.com/view/sensemakingworkshop2026/home" target="_blank" rel="noopener"><b>Sensemaking Workshop</b></a> — exploring how designers make sense of AI outputs across iterations.</span>
+              <span class="date">2026 &middot; 03</span>
+              <span>Attended the <a href="https://sites.google.com/view/sensemakingworkshop2026/home" target="_blank" rel="noopener"><b>CHI Sensemaking Workshop</b></a>.</span>
               <span class="tag">workshop</span>
             </div>
             <div class="news-item">
