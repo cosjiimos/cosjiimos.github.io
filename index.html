@@ -1172,10 +1172,56 @@
     #research .panel-head h2 { font-size: 28px; }
     #research .panel-head { margin-bottom: 24px; }
     #research { --research-ink: #344542; --research-line: #dce4e1; }
-    #research .hero-sub { max-width: 780px; margin-bottom: 30px; color: var(--ink-soft); font-size: 14px; line-height: 1.85; }
-    .research-section-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 14px; }
-    .rsh-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--research-ink); }
-    .rsh-sub { font-size: 11px; color: #727b78; }
+    .research-goal {
+      max-width: 36ch;
+      margin: 36px 0 18px;
+      color: var(--ink);
+      font: 400 clamp(24px, 2.3vw, 34px)/1.28 'Fraunces', Georgia, serif;
+      text-wrap: balance;
+    }
+    .research-goal em { color: #487b75; }
+    .research-example { max-width: 74ch; color: var(--ink-soft); font-size: 14px; line-height: 1.8; }
+    .research-focus {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px 32px;
+      margin: 36px 0;
+    }
+    .research-focus article {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--research-line);
+      padding-top: 16px;
+    }
+    .research-focus h4 { font: 400 19px/1.3 'Fraunces', Georgia, serif; }
+    .research-focus p { margin: 10px 0 14px; color: var(--ink-soft); font-size: 13px; line-height: 1.75; }
+    .research-focus a {
+      align-self: flex-start;
+      margin-top: auto;
+      color: #645f86;
+      font: 12px/1.6 'JetBrains Mono', monospace;
+      border-bottom: 1px dotted currentColor;
+    }
+    .research-focus a:hover { color: var(--research-ink); }
+    .research-history { border-block: 1px solid var(--research-line); }
+    .research-history summary {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 0;
+      color: var(--research-ink);
+      font-weight: 500;
+      cursor: pointer;
+      list-style: none;
+    }
+    .research-history summary::-webkit-details-marker { display: none; }
+    .research-history summary::after { content: '+'; margin-left: auto; font: 20px/1 monospace; }
+    .research-history[open] summary::after { content: '−'; }
+    .research-history summary small { color: var(--ink-soft); font-size: 12px; font-weight: 400; }
+    @media (max-width: 940px) {
+      .research-focus { grid-template-columns: 1fr; }
+      .research-history summary small { display: none; }
+    }
     .process-map { margin-bottom: 30px; }
     .process-path { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--research-line); border-bottom: 1px solid var(--research-line); }
     .process-path li { position: relative; min-width: 0; }
@@ -1793,7 +1839,7 @@
       </div>
 
       <p class="bio">
-        My goal is to align how people and AI <b>think and act</b>. I study <b>intent inference</b> and <b>personalization</b> in human–AI interaction.
+        My research goal is to align how people and AI <b>think and act</b>. I study <b>intent inference</b> and <b>personalization</b> in human–AI interaction.
       </p>
 
       <button class="bio-toggle" id="bioToggle" data-tab="research">
@@ -1821,7 +1867,7 @@
             href="https://scholar.google.com/citations?hl=ko&view_op=list_works&gmla=ALUCkoXBkWU8KdpSAkz1OcYaiKkAO5EFUTpju3cldtoMOgID90IhDUPLVZU9tdCGcrYEgUmDezKUIO1DdAdgI2bWWVLzOe7Jn6lEguuADp-tl1R12Q&user=GbDOsWYAAAAJ">Google
             Scholar ↗</a></div>
         <div><span class="lbl">GITHUB</span><a href="https://github.com/cosjiimos">@cosjiimos ↗</a></div>
-<div><span class="lbl">CV</span><a href="files/jiin_choi_cv.pdf" target="_blank" rel="noopener">View PDF ↗</a></div>
+<div><span class="lbl">CV</span><a href="files/jiin_choi_cv.pdf?v=2cd9beeaf3d9" target="_blank" rel="noopener">View PDF ↗</a></div>
         <div style="margin-top:8px; color: var(--ink-muted);">— Updated Dec, 2026</div>
       </div>
     </aside>
@@ -1925,126 +1971,106 @@
         <div class="panel-head">
           <h2>Research <em>field</em>.</h2>
           <div class="meta">
-            <div>HCI · CREATIVE DESIGN · GENAI</div>
-            <div><b>4 PROCESS STAGES</b></div>
+            <div>HCI · GENERATIVE AI</div>
+            <div><b>HUMAN–AI ALIGNMENT</b></div>
           </div>
         </div>
 
-<p class="hero-sub">
-          <em>Capturing</em> a designer's intent,
-          <em>decomposing</em> the design into operable parts,
-          <em>structuring</em> the relations between them,
-          and <em>generating</em> outputs that hand the reasoning back to the designer
-          to steer the next move.
-        </p>
+        <h3 class="research-goal">My research goal is to align how people and AI <em>think and act</em>.</h3>
+        <p class="research-example">When someone asks AI to make a chair “lighter,” they might mean less weight, a slimmer frame, or a paler finish. I study how AI can learn what a person means and how that person can see and correct what the AI understood.</p>
 
-        <div class="research-section-head">
-          <span class="rsh-label">Research process</span>
-          <span class="rsh-sub">how my work moves, end to end</span>
+        <div class="research-focus">
+          <article>
+            <h4>Intent inference</h4>
+            <p>I study how people clarify what they want through the alternatives they compare, revise, and keep.</p>
+            <a href="#pub-intent-taxonomy">Indeterminate Intent ↗</a>
+          </article>
+          <article>
+            <h4>Cognitive design space modeling</h4>
+            <p>I use knowledge graphs to model the connections people make between ideas and visual properties, such as lightness and frame thickness.</p>
+            <a href="#pub-advei">GenAlign ↗</a>
+          </article>
+          <article>
+            <h4>Personalization</h4>
+            <p>I explore how AI can use a person’s earlier choices to suggest a next step, explain the suggestion, and adapt when their priorities change.</p>
+            <a href="#pub-cogchat">CogChat ↗</a>
+          </article>
         </div>
 
-        <nav class="process-map" aria-label="Research process stages">
-          <ol class="process-path">
-            <li><a href="#process-capture"><span>01</span><strong>Capture</strong></a></li>
-            <li><a href="#process-decompose"><span>02</span><strong>Decompose</strong></a></li>
-            <li><a href="#process-structure"><span>03</span><strong>Structure</strong></a></li>
-            <li><a href="#process-generate"><span>04</span><strong>Generate</strong></a></li>
-          </ol>
-          <p class="process-loop"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4H11a4 4 0 0 1 0 8H8M5 4l3-3M5 4l3 3"/></svg>Iterative by design · return to intent</p>
-        </nav>
+        <details class="research-history">
+          <summary>Research to date <small>How my work on intent and design generation fits together</small></summary>
+          <nav class="process-map" aria-label="Research process stages">
+            <ol class="process-path">
+              <li><a href="#process-capture"><span>01</span><strong>Capture</strong></a></li>
+              <li><a href="#process-decompose"><span>02</span><strong>Decompose</strong></a></li>
+              <li><a href="#process-structure"><span>03</span><strong>Structure</strong></a></li>
+              <li><a href="#process-generate"><span>04</span><strong>Generate</strong></a></li>
+            </ol>
+            <p class="process-loop"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4H11a4 4 0 0 1 0 8H8M5 4l3-3M5 4l3 3"/></svg>Iterative by design · return to intent</p>
+          </nav>
 
-        <div class="topic-grid">
-          <div class="topic" id="process-capture">
-            <div class="ix"><span class="stage-number">01</span>capture</div>
-            <h4>Capturing <em>Designer Intent</em></h4>
-            <figure class="process-figure">
-              <svg class="process-art" viewBox="0 0 320 160" role="img" aria-labelledby="process-capture-title process-capture-desc"><title id="process-capture-title">capture</title><desc id="process-capture-desc">Explicit actions and implicit behavioral signals converge into one shared designer intent representation.</desc><path class="datum" d="M18 18v124H302M15 21h6M299 139v6"/><path class="filament" d="M34 42 C116 24 146 77 220 77"/><path class="filament" d="M34 101 C116 142 146 83 220 83"/><path class="filament" d="M34 44.5 C116 27 146 77.6 220 77.6"/><path class="filament" d="M34 103.5 C116 139 146 82.4 220 82.4"/><path class="filament" d="M34 47 C116 30 146 78.2 220 78.2"/><path class="filament" d="M34 106 C116 136 146 81.8 220 81.8"/><path class="filament" d="M34 49.5 C116 33 146 78.8 220 78.8"/><path class="filament" d="M34 108.5 C116 133 146 81.2 220 81.2"/><path class="filament" d="M34 52 C116 36 146 79.4 220 79.4"/><path class="filament" d="M34 111 C116 130 146 80.6 220 80.6"/><path class="filament" d="M34 54.5 C116 39 146 80 220 80"/><path class="filament" d="M34 113.5 C116 127 146 80 220 80"/><path class="filament" d="M34 57 C116 42 146 80.6 220 80.6"/><path class="filament" d="M34 116 C116 124 146 79.4 220 79.4"/><path class="filament" d="M34 59.5 C116 45 146 81.2 220 81.2"/><path class="filament" d="M34 118.5 C116 121 146 78.8 220 78.8"/><path class="filament" d="M34 62 C116 48 146 81.8 220 81.8"/><path class="filament" d="M34 121 C116 118 146 78.2 220 78.2"/><path class="filament" d="M34 64.5 C116 51 146 82.4 220 82.4"/><path class="filament" d="M34 123.5 C116 115 146 77.6 220 77.6"/><path class="filament" d="M34 67 C116 54 146 83 220 83"/><path class="filament" d="M34 126 C116 112 146 77 220 77"/><path class="wire" d="M34 55C115 37 150 80 224 80M34 114C115 136 150 80 224 80"/><circle class="datum" cx="246" cy="80" r="28"/><circle class="datum" cx="246" cy="80" r="21"/><circle class="focus" cx="246" cy="80" r="14"/><circle class="point" cx="246" cy="80" r="1"/><circle class="focus" cx="50" cy="53" r="3"/><circle class="point" cx="50" cy="53" r="1"/><circle class="focus" cx="65" cy="119" r="3"/><circle class="point" cx="65" cy="119" r="1"/><path class="wire" d="M211 76l7 4-7 4"/><text x="74" y="30" text-anchor="middle">explicit</text><text x="74" y="145" text-anchor="middle">implicit</text><text x="248" y="125" text-anchor="middle">shared intent</text></svg>
-              <figcaption><span>01 / signal fusion</span><span>explicit + implicit</span></figcaption>
-            </figure>
-            <p>Two routes — the <i>explicit</i> (direct manipulation, semantic tags) and
-              the <i>implicit</i> (accumulated behaviors, gaze, dwell). Both feed a shared internal representation.</p>
-            <div class="skills">
-              <span>direct manipulation</span><span>behavioral logs</span><span>semantic tagging</span>
+          <div class="topic-grid">
+            <div class="topic" id="process-capture">
+              <div class="ix"><span class="stage-number">01</span>capture</div>
+              <h4>Capturing <em>Designer Intent</em></h4>
+              <figure class="process-figure">
+                <svg class="process-art" viewBox="0 0 320 160" role="img" aria-labelledby="process-capture-title process-capture-desc"><title id="process-capture-title">capture</title><desc id="process-capture-desc">Explicit actions and implicit behavioral signals converge into one shared designer intent representation.</desc><path class="datum" d="M18 18v124H302M15 21h6M299 139v6"/><path class="filament" d="M34 42 C116 24 146 77 220 77"/><path class="filament" d="M34 101 C116 142 146 83 220 83"/><path class="filament" d="M34 44.5 C116 27 146 77.6 220 77.6"/><path class="filament" d="M34 103.5 C116 139 146 82.4 220 82.4"/><path class="filament" d="M34 47 C116 30 146 78.2 220 78.2"/><path class="filament" d="M34 106 C116 136 146 81.8 220 81.8"/><path class="filament" d="M34 49.5 C116 33 146 78.8 220 78.8"/><path class="filament" d="M34 108.5 C116 133 146 81.2 220 81.2"/><path class="filament" d="M34 52 C116 36 146 79.4 220 79.4"/><path class="filament" d="M34 111 C116 130 146 80.6 220 80.6"/><path class="filament" d="M34 54.5 C116 39 146 80 220 80"/><path class="filament" d="M34 113.5 C116 127 146 80 220 80"/><path class="filament" d="M34 57 C116 42 146 80.6 220 80.6"/><path class="filament" d="M34 116 C116 124 146 79.4 220 79.4"/><path class="filament" d="M34 59.5 C116 45 146 81.2 220 81.2"/><path class="filament" d="M34 118.5 C116 121 146 78.8 220 78.8"/><path class="filament" d="M34 62 C116 48 146 81.8 220 81.8"/><path class="filament" d="M34 121 C116 118 146 78.2 220 78.2"/><path class="filament" d="M34 64.5 C116 51 146 82.4 220 82.4"/><path class="filament" d="M34 123.5 C116 115 146 77.6 220 77.6"/><path class="filament" d="M34 67 C116 54 146 83 220 83"/><path class="filament" d="M34 126 C116 112 146 77 220 77"/><path class="wire" d="M34 55C115 37 150 80 224 80M34 114C115 136 150 80 224 80"/><circle class="datum" cx="246" cy="80" r="28"/><circle class="datum" cx="246" cy="80" r="21"/><circle class="focus" cx="246" cy="80" r="14"/><circle class="point" cx="246" cy="80" r="1"/><circle class="focus" cx="50" cy="53" r="3"/><circle class="point" cx="50" cy="53" r="1"/><circle class="focus" cx="65" cy="119" r="3"/><circle class="point" cx="65" cy="119" r="1"/><path class="wire" d="M211 76l7 4-7 4"/><text x="74" y="30" text-anchor="middle">explicit</text><text x="74" y="145" text-anchor="middle">implicit</text><text x="248" y="125" text-anchor="middle">shared intent</text></svg>
+                <figcaption><span>01 / signal fusion</span><span>explicit + implicit</span></figcaption>
+              </figure>
+              <p>Two routes — the <i>explicit</i> (direct manipulation, semantic tags) and
+                the <i>implicit</i> (accumulated behaviors, gaze, dwell). Both feed a shared internal representation.</p>
+              <div class="skills">
+                <span>direct manipulation</span><span>behavioral logs</span><span>semantic tagging</span>
+              </div>
+              <div class="process-output"><span>Output</span>Shared intent representation</div>
             </div>
-            <div class="process-output"><span>Output</span>Shared intent representation</div>
-          </div>
-          <div class="topic" id="process-decompose">
-            <div class="ix"><span class="stage-number">02</span>decompose</div>
-            <h4>Operable <em>Decomposition</em></h4>
-            <figure class="process-figure">
-              <svg class="process-art" viewBox="0 0 320 160" role="img" aria-labelledby="process-decompose-title process-decompose-desc"><title id="process-decompose-title">decompose</title><desc id="process-decompose-desc">A multimodal design separates into independently manipulable text, image, and shape elements.</desc><path class="datum" d="M18 18v124H302M15 21h6M299 139v6"/><path class="filament" d="M65 50L99 66L65 82L31 66Z"/><path class="filament" d="M65 55L99 71L65 87L31 71Z"/><path class="filament" d="M65 60L99 76L65 92L31 76Z"/><path class="filament" d="M65 65L99 81L65 97L31 81Z"/><path class="filament" d="M65 70L99 86L65 102L31 86Z"/><path class="filament" d="M65 75L99 91L65 107L31 91Z"/><path class="wire" d="M65 62L99 78L65 94L31 78Z"/><path class="wire" d="M101 78H129M123 74l6 4-6 4"/><path class="filament" d="M131 80C158 80 156 36 180 36"/><path class="filament" d="M204 26L226 36L204 46L182 36Z"/><path class="filament" d="M204 28L226 38L204 48L182 38Z"/><path class="filament" d="M204 30L226 40L204 50L182 40Z"/><path class="filament" d="M204 32L226 42L204 52L182 42Z"/><path class="wire" d="M204 26L226 36L204 46L182 36Z"/><circle class="focus" cx="204" cy="36" r="3"/><circle class="point" cx="204" cy="36" r="1"/><text x="262" y="40" text-anchor="middle">text</text><path class="filament" d="M131 80C158 80 156 80 180 80"/><path class="filament" d="M204 70L226 80L204 90L182 80Z"/><path class="filament" d="M204 72L226 82L204 92L182 82Z"/><path class="filament" d="M204 74L226 84L204 94L182 84Z"/><path class="filament" d="M204 76L226 86L204 96L182 86Z"/><path class="wire" d="M204 70L226 80L204 90L182 80Z"/><circle class="focus" cx="204" cy="80" r="3"/><circle class="point" cx="204" cy="80" r="1"/><text x="262" y="84" text-anchor="middle">image</text><path class="filament" d="M131 80C158 80 156 124 180 124"/><path class="filament" d="M204 114L226 124L204 134L182 124Z"/><path class="filament" d="M204 116L226 126L204 136L182 126Z"/><path class="filament" d="M204 118L226 128L204 138L182 128Z"/><path class="filament" d="M204 120L226 130L204 140L182 130Z"/><path class="wire" d="M204 114L226 124L204 134L182 124Z"/><circle class="focus" cx="204" cy="124" r="3"/><circle class="point" cx="204" cy="124" r="1"/><text x="262" y="128" text-anchor="middle">shape</text><text x="65" y="128" text-anchor="middle">design</text><path class="datum" d="M180 20h-7v119h7"/></svg>
-              <figcaption><span>02 / element extraction</span><span>semantic + structural</span></figcaption>
-            </figure>
-            <p>Breaking a design into parts a designer can actually grab — across
-              <i>text</i>, <i>2D image</i>, <i>3D shape</i>, and <i>multimodal</i> channels. Semantic and structural
-              decomposition working in tandem.
-            </p>
-            <div class="skills">
-              <span>semantic</span><span>structural</span><span>multimodal</span>
+            <div class="topic" id="process-decompose">
+              <div class="ix"><span class="stage-number">02</span>decompose</div>
+              <h4>Operable <em>Decomposition</em></h4>
+              <figure class="process-figure">
+                <svg class="process-art" viewBox="0 0 320 160" role="img" aria-labelledby="process-decompose-title process-decompose-desc"><title id="process-decompose-title">decompose</title><desc id="process-decompose-desc">A multimodal design separates into independently manipulable text, image, and shape elements.</desc><path class="datum" d="M18 18v124H302M15 21h6M299 139v6"/><path class="filament" d="M65 50L99 66L65 82L31 66Z"/><path class="filament" d="M65 55L99 71L65 87L31 71Z"/><path class="filament" d="M65 60L99 76L65 92L31 76Z"/><path class="filament" d="M65 65L99 81L65 97L31 81Z"/><path class="filament" d="M65 70L99 86L65 102L31 86Z"/><path class="filament" d="M65 75L99 91L65 107L31 91Z"/><path class="wire" d="M65 62L99 78L65 94L31 78Z"/><path class="wire" d="M101 78H129M123 74l6 4-6 4"/><path class="filament" d="M131 80C158 80 156 36 180 36"/><path class="filament" d="M204 26L226 36L204 46L182 36Z"/><path class="filament" d="M204 28L226 38L204 48L182 38Z"/><path class="filament" d="M204 30L226 40L204 50L182 40Z"/><path class="filament" d="M204 32L226 42L204 52L182 42Z"/><path class="wire" d="M204 26L226 36L204 46L182 36Z"/><circle class="focus" cx="204" cy="36" r="3"/><circle class="point" cx="204" cy="36" r="1"/><text x="262" y="40" text-anchor="middle">text</text><path class="filament" d="M131 80C158 80 156 80 180 80"/><path class="filament" d="M204 70L226 80L204 90L182 80Z"/><path class="filament" d="M204 72L226 82L204 92L182 82Z"/><path class="filament" d="M204 74L226 84L204 94L182 84Z"/><path class="filament" d="M204 76L226 86L204 96L182 86Z"/><path class="wire" d="M204 70L226 80L204 90L182 80Z"/><circle class="focus" cx="204" cy="80" r="3"/><circle class="point" cx="204" cy="80" r="1"/><text x="262" y="84" text-anchor="middle">image</text><path class="filament" d="M131 80C158 80 156 124 180 124"/><path class="filament" d="M204 114L226 124L204 134L182 124Z"/><path class="filament" d="M204 116L226 126L204 136L182 126Z"/><path class="filament" d="M204 118L226 128L204 138L182 128Z"/><path class="filament" d="M204 120L226 130L204 140L182 130Z"/><path class="wire" d="M204 114L226 124L204 134L182 124Z"/><circle class="focus" cx="204" cy="124" r="3"/><circle class="point" cx="204" cy="124" r="1"/><text x="262" y="128" text-anchor="middle">shape</text><text x="65" y="128" text-anchor="middle">design</text><path class="datum" d="M180 20h-7v119h7"/></svg>
+                <figcaption><span>02 / element extraction</span><span>semantic + structural</span></figcaption>
+              </figure>
+              <p>Breaking a design into parts a designer can actually grab — across
+                <i>text</i>, <i>2D image</i>, <i>3D shape</i>, and <i>multimodal</i> channels. Semantic and structural
+                decomposition working in tandem.
+              </p>
+              <div class="skills">
+                <span>semantic</span><span>structural</span><span>multimodal</span>
+              </div>
+              <div class="process-output"><span>Output</span>Elements a designer can manipulate</div>
             </div>
-            <div class="process-output"><span>Output</span>Elements a designer can manipulate</div>
-          </div>
-          <div class="topic" id="process-structure">
-            <div class="ix"><span class="stage-number">03</span>structure</div>
-            <h4>Structuring <em>Element Relations</em></h4>
-            <figure class="process-figure">
-              <svg class="process-art" viewBox="0 0 320 160" role="img" aria-labelledby="process-structure-title process-structure-desc"><title id="process-structure-title">structure</title><desc id="process-structure-desc">An evolving relation graph connects chair, frame, wood, sustainable, and bamboo, retaining earlier connections as it grows.</desc><path class="datum" d="M18 18v124H302M15 21h6M299 139v6"/><path class="filament" d="M40 87Q71 57 102 45"/><path class="filament" d="M40 87Q71 60 102 45"/><path class="filament" d="M40 87Q71 63 102 45"/><path class="filament" d="M40 87Q71 66 102 45"/><path class="filament" d="M40 87Q71 69 102 45"/><path class="filament" d="M40 87Q71 72 102 45"/><path class="filament" d="M40 87Q71 75 102 45"/><path class="wire" d="M40 87L102 45"/><path class="filament" d="M102 45Q133.5 57 165 87"/><path class="filament" d="M102 45Q133.5 60 165 87"/><path class="filament" d="M102 45Q133.5 63 165 87"/><path class="filament" d="M102 45Q133.5 66 165 87"/><path class="filament" d="M102 45Q133.5 69 165 87"/><path class="filament" d="M102 45Q133.5 72 165 87"/><path class="filament" d="M102 45Q133.5 75 165 87"/><path class="wire" d="M102 45L165 87"/><path class="filament" d="M165 87Q191.5 54.5 218 40"/><path class="filament" d="M165 87Q191.5 57.5 218 40"/><path class="filament" d="M165 87Q191.5 60.5 218 40"/><path class="filament" d="M165 87Q191.5 63.5 218 40"/><path class="filament" d="M165 87Q191.5 66.5 218 40"/><path class="filament" d="M165 87Q191.5 69.5 218 40"/><path class="filament" d="M165 87Q191.5 72.5 218 40"/><path class="wire" d="M165 87L218 40"/><path class="filament" d="M218 40Q247.5 62.5 277 103"/><path class="filament" d="M218 40Q247.5 65.5 277 103"/><path class="filament" d="M218 40Q247.5 68.5 277 103"/><path class="filament" d="M218 40Q247.5 71.5 277 103"/><path class="filament" d="M218 40Q247.5 74.5 277 103"/><path class="filament" d="M218 40Q247.5 77.5 277 103"/><path class="filament" d="M218 40Q247.5 80.5 277 103"/><path class="wire" d="M218 40L277 103"/><path class="datum" d="M40 87Q144 154 277 103"/><path class="datum" d="M102 45Q184 -4 277 103"/><circle class="datum" cx="40" cy="87" r="12"/><circle class="focus" cx="40" cy="87" r="4"/><circle class="point" cx="40" cy="87" r="1"/><text x="40" y="111" text-anchor="middle">chair</text><circle class="datum" cx="102" cy="45" r="12"/><circle class="focus" cx="102" cy="45" r="4"/><circle class="point" cx="102" cy="45" r="1"/><text x="102" y="27" text-anchor="middle">frame</text><circle class="datum" cx="165" cy="87" r="12"/><circle class="focus" cx="165" cy="87" r="4"/><circle class="point" cx="165" cy="87" r="1"/><text x="165" y="111" text-anchor="middle">wood</text><circle class="datum" cx="218" cy="40" r="12"/><circle class="focus" cx="218" cy="40" r="4"/><circle class="point" cx="218" cy="40" r="1"/><text x="233" y="21" text-anchor="middle">sustainable</text><circle class="datum" cx="277" cy="103" r="12"/><circle class="focus" cx="277" cy="103" r="4"/><circle class="point" cx="277" cy="103" r="1"/><text x="271" y="128" text-anchor="middle">bamboo</text><path class="dash wire" d="M254 84Q297 70 300 94"/><path class="wire" d="M296 90l4 5 3-6"/><text x="157" y="145" text-anchor="middle">relations accumulate</text></svg>
-              <figcaption><span>03 / relation mapping</span><span>persistent + evolving</span></figcaption>
-            </figure>
-            <p>A relational graph of design elements that evolves turn by turn — chair →
-              frame → wood → sustainable → bamboo — building a map that the designer can re-enter later.</p>
-            <div class="skills">
-              <span>relational graph</span><span>turn-based</span><span>evolution</span>
+            <div class="topic" id="process-structure">
+              <div class="ix"><span class="stage-number">03</span>structure</div>
+              <h4>Structuring <em>Element Relations</em></h4>
+              <figure class="process-figure">
+                <svg class="process-art" viewBox="0 0 320 160" role="img" aria-labelledby="process-structure-title process-structure-desc"><title id="process-structure-title">structure</title><desc id="process-structure-desc">An evolving relation graph connects chair, frame, wood, sustainable, and bamboo, retaining earlier connections as it grows.</desc><path class="datum" d="M18 18v124H302M15 21h6M299 139v6"/><path class="filament" d="M40 87Q71 57 102 45"/><path class="filament" d="M40 87Q71 60 102 45"/><path class="filament" d="M40 87Q71 63 102 45"/><path class="filament" d="M40 87Q71 66 102 45"/><path class="filament" d="M40 87Q71 69 102 45"/><path class="filament" d="M40 87Q71 72 102 45"/><path class="filament" d="M40 87Q71 75 102 45"/><path class="wire" d="M40 87L102 45"/><path class="filament" d="M102 45Q133.5 57 165 87"/><path class="filament" d="M102 45Q133.5 60 165 87"/><path class="filament" d="M102 45Q133.5 63 165 87"/><path class="filament" d="M102 45Q133.5 66 165 87"/><path class="filament" d="M102 45Q133.5 69 165 87"/><path class="filament" d="M102 45Q133.5 72 165 87"/><path class="filament" d="M102 45Q133.5 75 165 87"/><path class="wire" d="M102 45L165 87"/><path class="filament" d="M165 87Q191.5 54.5 218 40"/><path class="filament" d="M165 87Q191.5 57.5 218 40"/><path class="filament" d="M165 87Q191.5 60.5 218 40"/><path class="filament" d="M165 87Q191.5 63.5 218 40"/><path class="filament" d="M165 87Q191.5 66.5 218 40"/><path class="filament" d="M165 87Q191.5 69.5 218 40"/><path class="filament" d="M165 87Q191.5 72.5 218 40"/><path class="wire" d="M165 87L218 40"/><path class="filament" d="M218 40Q247.5 62.5 277 103"/><path class="filament" d="M218 40Q247.5 65.5 277 103"/><path class="filament" d="M218 40Q247.5 68.5 277 103"/><path class="filament" d="M218 40Q247.5 71.5 277 103"/><path class="filament" d="M218 40Q247.5 74.5 277 103"/><path class="filament" d="M218 40Q247.5 77.5 277 103"/><path class="filament" d="M218 40Q247.5 80.5 277 103"/><path class="wire" d="M218 40L277 103"/><path class="datum" d="M40 87Q144 154 277 103"/><path class="datum" d="M102 45Q184 -4 277 103"/><circle class="datum" cx="40" cy="87" r="12"/><circle class="focus" cx="40" cy="87" r="4"/><circle class="point" cx="40" cy="87" r="1"/><text x="40" y="111" text-anchor="middle">chair</text><circle class="datum" cx="102" cy="45" r="12"/><circle class="focus" cx="102" cy="45" r="4"/><circle class="point" cx="102" cy="45" r="1"/><text x="102" y="27" text-anchor="middle">frame</text><circle class="datum" cx="165" cy="87" r="12"/><circle class="focus" cx="165" cy="87" r="4"/><circle class="point" cx="165" cy="87" r="1"/><text x="165" y="111" text-anchor="middle">wood</text><circle class="datum" cx="218" cy="40" r="12"/><circle class="focus" cx="218" cy="40" r="4"/><circle class="point" cx="218" cy="40" r="1"/><text x="233" y="21" text-anchor="middle">sustainable</text><circle class="datum" cx="277" cy="103" r="12"/><circle class="focus" cx="277" cy="103" r="4"/><circle class="point" cx="277" cy="103" r="1"/><text x="271" y="128" text-anchor="middle">bamboo</text><path class="dash wire" d="M254 84Q297 70 300 94"/><path class="wire" d="M296 90l4 5 3-6"/><text x="157" y="145" text-anchor="middle">relations accumulate</text></svg>
+                <figcaption><span>03 / relation mapping</span><span>persistent + evolving</span></figcaption>
+              </figure>
+              <p>A relational graph of design elements that evolves turn by turn — chair →
+                frame → wood → sustainable → bamboo — building a map that the designer can re-enter later.</p>
+              <div class="skills">
+                <span>relational graph</span><span>turn-based</span><span>evolution</span>
+              </div>
+              <div class="process-output"><span>Output</span>An evolving map of design relations</div>
             </div>
-            <div class="process-output"><span>Output</span>An evolving map of design relations</div>
-          </div>
-          <div class="topic" id="process-generate">
-            <div class="ix"><span class="stage-number">04</span>generate</div>
-            <h4>Generation &amp; <em>Interaction</em></h4>
-            <figure class="process-figure">
-              <svg class="process-art" viewBox="0 0 320 160" role="img" aria-labelledby="process-generate-title process-generate-desc"><title id="process-generate-title">generate</title><desc id="process-generate-desc">The designer steers generation, inspects exposed property relations in the output, and feeds refinements back into the next iteration.</desc><path class="datum" d="M18 18v124H302M15 21h6M299 139v6"/><path class="filament" d="M68 82C88 10 218 10 245 76"/><path class="filament" d="M68 82C88 13 218 13 245 76"/><path class="filament" d="M68 82C88 16 218 16 245 76"/><path class="filament" d="M68 82C88 19 218 19 245 76"/><path class="filament" d="M68 82C88 22 218 22 245 76"/><path class="filament" d="M68 82C88 25 218 25 245 76"/><path class="filament" d="M68 82C88 28 218 28 245 76"/><path class="filament" d="M68 82C88 31 218 31 245 76"/><path class="filament" d="M68 82C88 34 218 34 245 76"/><path class="filament" d="M245 89C218 150 88 150 68 89"/><path class="filament" d="M245 89C218 147 88 147 68 89"/><path class="filament" d="M245 89C218 144 88 144 68 89"/><path class="filament" d="M245 89C218 141 88 141 68 89"/><path class="filament" d="M245 89C218 138 88 138 68 89"/><path class="filament" d="M245 89C218 135 88 135 68 89"/><path class="filament" d="M245 89C218 132 88 132 68 89"/><path class="filament" d="M245 89C218 129 88 129 68 89"/><path class="filament" d="M245 89C218 126 88 126 68 89"/><path class="wire" d="M68 80C95 22 215 22 241 70M235 67l7 5 1-8M245 92C218 136 96 136 72 96M71 104l-1-9 8 3"/><circle class="focus" cx="68" cy="85" r="12"/><circle class="point" cx="68" cy="85" r="1"/><path class="focus" d="M232 77h26v20h-26Z"/><path class="wire" d="M238 90l5-7 4 4 5-5"/><path class="wire" d="M230 88L170 74L134 89M170 74L162 100"/><circle class="focus" cx="170" cy="74" r="3"/><circle class="point" cx="170" cy="74" r="1"/><circle class="focus" cx="134" cy="89" r="3"/><circle class="point" cx="134" cy="89" r="1"/><circle class="focus" cx="162" cy="100" r="3"/><circle class="point" cx="162" cy="100" r="1"/><text x="67" y="111" text-anchor="middle">designer</text><text x="262" y="112" text-anchor="middle">output</text><text x="158" y="22" text-anchor="middle">steer / generate</text><text x="163" y="60" text-anchor="middle">property edges</text><text x="158" y="145" text-anchor="middle">inspect / refine</text></svg>
-              <figcaption><span>04 / feedback loop</span><span>inspect + refine</span></figcaption>
-            </figure>
-            <p>Closing the loop. Outputs that expose <i>property edges</i> ("is-style-of",
-              "has-property") so designers can reach into the model's reasoning and steer the next iteration.</p>
-            <div class="skills">
-              <span>property graph</span><span>steerable</span><span>iterative</span>
+            <div class="topic" id="process-generate">
+              <div class="ix"><span class="stage-number">04</span>generate</div>
+              <h4>Generation &amp; <em>Interaction</em></h4>
+              <figure class="process-figure">
+                <svg class="process-art" viewBox="0 0 320 160" role="img" aria-labelledby="process-generate-title process-generate-desc"><title id="process-generate-title">generate</title><desc id="process-generate-desc">The designer steers generation, inspects exposed property relations in the output, and feeds refinements back into the next iteration.</desc><path class="datum" d="M18 18v124H302M15 21h6M299 139v6"/><path class="filament" d="M68 82C88 10 218 10 245 76"/><path class="filament" d="M68 82C88 13 218 13 245 76"/><path class="filament" d="M68 82C88 16 218 16 245 76"/><path class="filament" d="M68 82C88 19 218 19 245 76"/><path class="filament" d="M68 82C88 22 218 22 245 76"/><path class="filament" d="M68 82C88 25 218 25 245 76"/><path class="filament" d="M68 82C88 28 218 28 245 76"/><path class="filament" d="M68 82C88 31 218 31 245 76"/><path class="filament" d="M68 82C88 34 218 34 245 76"/><path class="filament" d="M245 89C218 150 88 150 68 89"/><path class="filament" d="M245 89C218 147 88 147 68 89"/><path class="filament" d="M245 89C218 144 88 144 68 89"/><path class="filament" d="M245 89C218 141 88 141 68 89"/><path class="filament" d="M245 89C218 138 88 138 68 89"/><path class="filament" d="M245 89C218 135 88 135 68 89"/><path class="filament" d="M245 89C218 132 88 132 68 89"/><path class="filament" d="M245 89C218 129 88 129 68 89"/><path class="filament" d="M245 89C218 126 88 126 68 89"/><path class="wire" d="M68 80C95 22 215 22 241 70M235 67l7 5 1-8M245 92C218 136 96 136 72 96M71 104l-1-9 8 3"/><circle class="focus" cx="68" cy="85" r="12"/><circle class="point" cx="68" cy="85" r="1"/><path class="focus" d="M232 77h26v20h-26Z"/><path class="wire" d="M238 90l5-7 4 4 5-5"/><path class="wire" d="M230 88L170 74L134 89M170 74L162 100"/><circle class="focus" cx="170" cy="74" r="3"/><circle class="point" cx="170" cy="74" r="1"/><circle class="focus" cx="134" cy="89" r="3"/><circle class="point" cx="134" cy="89" r="1"/><circle class="focus" cx="162" cy="100" r="3"/><circle class="point" cx="162" cy="100" r="1"/><text x="67" y="111" text-anchor="middle">designer</text><text x="262" y="112" text-anchor="middle">output</text><text x="158" y="22" text-anchor="middle">steer / generate</text><text x="163" y="60" text-anchor="middle">property edges</text><text x="158" y="145" text-anchor="middle">inspect / refine</text></svg>
+                <figcaption><span>04 / feedback loop</span><span>inspect + refine</span></figcaption>
+              </figure>
+              <p>Closing the loop. Outputs that expose <i>property edges</i> ("is-style-of",
+                "has-property") so designers can reach into the model's reasoning and steer the next iteration.</p>
+              <div class="skills">
+                <span>property graph</span><span>steerable</span><span>iterative</span>
+              </div>
+              <div class="process-output"><span>Output</span>Steerable results for the next iteration</div>
             </div>
-            <div class="process-output"><span>Output</span>Steerable results for the next iteration</div>
           </div>
-        </div>
 
-        <!-- <div class="research-section-head">
-          <span class="rsh-label">— Research areas</span>
-          <span class="rsh-sub">themes my work returns to</span>
-        </div>
-
-        <div class="topic-grid" style="margin-bottom: 0;">
-          <div class="topic">
-            <div class="ix">/ 01</div>
-            <h4><em>Interactive</em> Design Space Exploration</h4>
-            <p>Tools that help designers traverse, narrow, and rediscover regions of a generative latent space — without
-              losing the thread of their own intent.</p>
-          </div>
-          <div class="topic">
-            <div class="ix">/ 02</div>
-            <h4>Intent <em>Alignment</em> with GenAI</h4>
-            <p>Mediating implicit and explicit signals between human and model, so what the designer means and what the
-              model produces converge over time.</p>
-          </div>
-          <div class="topic">
-            <div class="ix">/ 03</div>
-            <h4>Personalized <em>Cognitive Maps</em></h4>
-            <p>Externalizing the designer's unique semantic geometry — color, material, form — as a map that grows with
-              use, supporting reflection and re-use.</p>
-          </div>
-          <div class="topic">
-            <div class="ix">/ 04</div>
-            <h4>UX in <em>Individual</em> Cognitive Space</h4>
-            <p>Studying how interaction shapes the cognitive scaffolding of a single user, and how interfaces can adapt
-              to that geometry rather than flatten it.</p>
-          </div>
-        </div> -->
+        </details>
       </section>
 
       <section class="panel" id="publications">
@@ -3109,7 +3135,7 @@
           <div class="cv-intro-text">
             <h3>Hi, I'm <em>Jiin</em>.<br />I study how people and AI can align their thinking and actions.</h3>
             <p>I'm a Ph.D. &amp; M.S. integrated student at Hanyang University, advised by Prof. Kyung Hoon Hyun at the Design AI Lab &amp; Human-Centered AI Design Institute.</p>
-            <p>My long-term goal is to align how people and AI <b>think and act</b>. My work on <b>intent inference</b> examines how people reveal and refine their intentions as they explore design alternatives. Through <b>cognitive design space modeling</b>, I represent how each person connects ideas and weighs trade-offs. I use these models to <b>personalize</b> how AI interprets intent and proposes actions, while helping people understand and correct the AI’s assumptions.</p>
+            <p>My research goal is to align how people and AI <b>think and act</b>. My work on <b>intent inference</b> examines how people reveal and refine their intentions as they explore design alternatives. Through <b>cognitive design space modeling</b>, I represent how each person connects ideas and weighs trade-offs. I use these models to <b>personalize</b> how AI interprets intent and proposes actions, while helping people understand and correct the AI’s assumptions.</p>
             <div class="meta-line">
               <div><span class="lbl">Based in</span><span class="val">Seoul, KR</span></div>
               <div><span class="lbl">Field</span><span class="val">HCI · Creative Design · GenAI</span></div>
@@ -3120,11 +3146,11 @@
 
         <div class="cv-block">
           <div class="cv-pdf-links">
-            <a href="files/jiin_choi_cv.pdf" target="_blank" rel="noopener">Open CV PDF ↗</a>
-            <a href="files/jiin_choi_cv.pdf" download>Download CV PDF ↓</a>
+            <a href="files/jiin_choi_cv.pdf?v=2cd9beeaf3d9" target="_blank" rel="noopener">Open CV PDF ↗</a>
+            <a href="files/jiin_choi_cv.pdf?v=2cd9beeaf3d9" download>Download CV PDF ↓</a>
           </div>
-          <object class="cv-pdf-preview" data="files/jiin_choi_cv.pdf#page=1&view=FitH" type="application/pdf" aria-label="Jiin Choi curriculum vitae PDF">
-            <p><a href="files/jiin_choi_cv.pdf" target="_blank" rel="noopener">Open the CV PDF ↗</a></p>
+          <object class="cv-pdf-preview" data="files/jiin_choi_cv.pdf?v=2cd9beeaf3d9#page=1&view=FitH" type="application/pdf" aria-label="Jiin Choi curriculum vitae PDF">
+            <p><a href="files/jiin_choi_cv.pdf?v=2cd9beeaf3d9" target="_blank" rel="noopener">Open the CV PDF ↗</a></p>
           </object>
         </div>
 
@@ -3170,7 +3196,7 @@
       });
     })();
 
-    document.querySelectorAll('.news-list a[href^="#pub-"]').forEach(link => {
+    document.querySelectorAll('.news-list a[href^="#pub-"], .research-focus a[href^="#pub-"]').forEach(link => {
       link.addEventListener('click', event => {
         const paper = document.getElementById(link.hash.slice(1));
         if (!paper) return;
