@@ -1173,14 +1173,13 @@
     #research .panel-head { margin-bottom: 24px; }
     #research { --research-ink: #344542; --research-line: #dce4e1; }
     .research-goal {
-      max-width: 36ch;
       margin: 36px 0 18px;
       color: var(--ink);
       font: 400 clamp(24px, 2.3vw, 34px)/1.28 'Fraunces', Georgia, serif;
       text-wrap: balance;
     }
     .research-goal em { color: #487b75; }
-    .research-overview { max-width: 74ch; color: var(--ink-soft); font-size: 14px; line-height: 1.8; }
+    .research-overview { text-wrap: balance; color: var(--ink-soft); font-size: 14px; line-height: 1.8; }
     .research-focus {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1195,9 +1194,14 @@
     }
     .research-focus h4 { font: 400 19px/1.3 'Fraunces', Georgia, serif; }
     .research-focus p { margin: 10px 0 14px; color: var(--ink-soft); font-size: 13px; line-height: 1.75; }
-    .research-focus a {
-      align-self: flex-start;
+    .research-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
       margin-top: auto;
+    }
+    .research-focus a {
+      white-space: nowrap;
       color: #645f86;
       font: 12px/1.6 'JetBrains Mono', monospace;
       border-bottom: 1px dotted currentColor;
@@ -1815,7 +1819,7 @@
       <div>
         <h1 class="name" style="cursor:pointer;" onclick="document.querySelector('.nav-item[data-tab=&quot;home&quot;]').click();">Jiin<br /><em>Choi.</em></h1>
 <div class="role">
-  Ph.D. &amp; M.S. Integrated Student<br />
+  Ph.D. Candidate<br />
   <a href="https://designai.hanyang.ac.kr" target="_blank" rel="noopener"><span>Design AI Lab</span></a><br />
   &amp; Human-Centered AI Design Institute<br />
   at Hanyang University<br />
@@ -1968,17 +1972,24 @@
           <article>
             <h4>Intent inference</h4>
             <p>I examine how selections, revisions, and comparisons reveal changes in intent, particularly when people have yet to define their goals.</p>
-            <a href="#pub-intent-taxonomy">Indeterminate Intent ↗</a>
+            <div class="research-links">
+              <a href="#pub-intent-taxonomy">Indeterminate Intent ↗</a>
+            </div>
           </article>
           <article>
             <h4>Cognitive design space modeling</h4>
             <p>I use knowledge graphs to represent how individuals relate concepts to design attributes and weigh competing preferences.</p>
-            <a href="#pub-advei">GenAlign ↗</a>
+            <div class="research-links">
+              <a href="#pub-advei">GenAlign ↗</a>
+              <a href="#pub-genpara">GenPara ↗</a>
+            </div>
           </article>
           <article>
             <h4>Personalization</h4>
             <p>I investigate how individual models of prior interactions can inform AI recommendations while remaining responsive to changes in user goals.</p>
-            <a href="#pub-cogchat">CogChat ↗</a>
+            <div class="research-links">
+              <a href="#pub-cogchat">CogChat ↗</a>
+            </div>
           </article>
         </div>
 
@@ -3141,7 +3152,7 @@
           </div>
           <div class="cv-intro-text">
             <h3>Hi, I'm <em>Jiin</em>.<br />I study how people and AI can align their thinking and actions.</h3>
-            <p>I'm a Ph.D. &amp; M.S. integrated student at Hanyang University, advised by Prof. Kyung Hoon Hyun at the Design AI Lab &amp; Human-Centered AI Design Institute.</p>
+            <p>I'm a Ph.D. Candidate at Hanyang University, advised by Prof. Kyung Hoon Hyun at the Design AI Lab &amp; Human-Centered AI Design Institute.</p>
             <p>My research goal is to align how people and AI <b>think and act</b>. My work on <b>intent inference</b> examines how people reveal and refine their intentions as they explore design alternatives. Through <b>cognitive design space modeling</b>, I represent how each person connects ideas and weighs trade-offs. I use these models to <b>personalize</b> how AI interprets intent and proposes actions, while helping people understand and correct the AI’s assumptions.</p>
             <div class="meta-line">
               <div><span class="lbl">Based in</span><span class="val">Seoul, KR</span></div>
