@@ -1866,7 +1866,7 @@
 
       <p class="bio">
         I study <b>human–AI alignment</b> and <b>cognitive design space modeling</b>
-        to build AI that can reason, explore ideas, and adapt to feedback like a human designer.
+        to understand how people develop ideas and build AI that can reason and create alongside them.
       </p>
 
       <button class="bio-toggle" id="bioToggle" data-tab="research">
@@ -1906,6 +1906,16 @@
         <div class="news-block news-top">
           <div class="block-label">— News &nbsp;·&nbsp; Recent</div>
           <div class="news-list" tabindex="0" role="region" aria-label="Recent news, scroll for more">
+            <div class="news-item">
+              <span class="date">2026 &middot; 12</span>
+              <span>Two papers accepted to <i>ACM CHI 2027</i> in Pittsburgh — <a href="#pub-intent-taxonomy"><b>Indeterminate Intent</b></a> and <a href="#pub-fit-for-whom"><b>Fit for Whom?</b></a></span>
+              <span class="tag">papers</span>
+            </div>
+            <div class="news-item">
+              <span class="date">2026 &middot; 12</span>
+              <span><a href="#pub-ambiguity-interface"><b>Ambiguity as Interface</b></a> accepted as a workshop at <i>ACM CHI 2027</i>.</span>
+              <span class="tag">workshop</span>
+            </div>
             <div class="news-item">
               <span class="date">2026 &middot; 11</span>
               <span>Presented <a href="https://cosjiimos.github.io/CogChat/" target="_blank" rel="noopener"><b>CogChat</b></a> at <i>ACM UIST 2026</i>, Detroit <span role="img" aria-label="softball" style="font-family: 'Segoe UI Emoji', 'Apple Color Emoji', sans-serif;">&#129358;</span></span>
@@ -3180,9 +3190,9 @@
               alt="Jiin Choi" />
           </div>
           <div class="cv-intro-text">
-            <h3>Hi, I'm <em>Jiin</em>.<br />I study how designers think and how AI can learn from them.</h3>
+            <h3>Hi, I'm <em>Jiin</em>.<br />I study how people develop ideas and how AI can learn from that process.</h3>
             <p>I'm a Ph.D. &amp; M.S. integrated student at Hanyang University, advised by Prof. Kyung Hoon Hyun at the Design AI Lab &amp; Human-Centered AI Design Institute.</p>
-            <p>My research combines <b>human–AI alignment</b> and <b>cognitive design space modeling</b>. I use prompts, interaction logs, and model responses to trace how designers explore alternatives and refine their intent. My goal is to build AI that reasons and acts more like a human designer, drawing on prior ideas, imagining new possibilities, and adapting to feedback.</p>
+            <p>My research combines <b>human–AI alignment</b> and <b>cognitive design space modeling</b>. I analyze prompts, interaction logs, and model responses to understand how people explore alternatives and refine their goals. I use these patterns to build AI systems that can reason and act in more human ways, from drawing on past experience to imagining new possibilities and revising ideas in response to feedback.</p>
             <div class="meta-line">
               <div><span class="lbl">Based in</span><span class="val">Seoul, KR</span></div>
               <div><span class="lbl">Field</span><span class="val">HCI · Creative Design · GenAI</span></div>
@@ -3397,6 +3407,17 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     })();
+
+    document.querySelectorAll('.news-list a[href^="#pub-"]').forEach(link => {
+      link.addEventListener('click', event => {
+        const paper = document.getElementById(link.hash.slice(1));
+        if (!paper) return;
+        event.preventDefault();
+        document.querySelector('.nav-item[data-tab="publications"]').click();
+        document.querySelector('.pub-subtab[data-sub="pub-int"]').click();
+        paper.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      });
+    });
 
     /* ---------------- PUBLICATIONS SUBTABS ---------------- */
     (() => {
