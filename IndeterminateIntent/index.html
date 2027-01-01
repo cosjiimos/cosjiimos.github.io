@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indeterminate Intent — A Taxonomy of Designer States and System Interactions in Human–AI Design</title>
+<meta name="description" content="A CHI 2027 framework for studying what designers have yet to decide, how AI systems respond, and what remains unresolved across 146 systems.">
+<meta property="og:title" content="Indeterminate Intent · ACM CHI 2027">
+<meta property="og:description" content="A Taxonomy of Designer States and System Interactions in Human–AI Design">
+<meta property="og:image" content="https://cosjiimos.github.io/IndeterminateIntent/assets/img/fig_1.png">
+<link rel="canonical" href="https://cosjiimos.github.io/IndeterminateIntent/">
+<link rel="icon" href="assets/mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/page.js" defer></script>
+</head>
+<body>
+<nav aria-label="Project">
+  <div class="wrap bar">
+    <a class="brand" href="#top"><img src="assets/mark.svg" width="19" height="19" alt="">Indeterminate Intent</a>
+    <div class="navlinks">
+      <a href="#problem">Problem</a><a href="#framework">Framework</a><a href="#taxonomy">Taxonomy</a><a href="#method">Method</a><a href="#findings">Findings</a><a href="#cite">Cite</a>
+    </div>
+    <details id="related">
+      <summary>Related projects</summary>
+      <div class="menu">
+        <a href="https://cosjiimos.github.io/CogChat/">CogChat <small>Conversational AI and cognitive grounding</small></a>
+        <a href="https://cosjiimos.github.io/GenAlign/">GenAlign <small>Visual knowledge graphs for design</small></a>
+        <a href="https://cosjiimos.github.io/GenPara3D/">GenPara <small>Generative 3D editing</small></a>
+        <a href="https://lswgood0901.github.io/designJournal/">DesignJournal <small>Creative trace mining</small></a>
+        <a href="https://cosjiimos.github.io/">Jiin Choi ↗ <small>Research portfolio</small></a>
+      </div>
+    </details>
+  </div>
+</nav>
+<header id="top">
+  <span class="badge">ACM CHI 2027</span>
+  <h1><img src="assets/mark.svg" width="54" height="54" alt="">Indeterminate Intent</h1>
+  <p class="subtitle">A Taxonomy of Designer States and System Interactions in Human–AI Design</p>
+  <p class="authors"><a href="https://cosjiimos.github.io/">Jiin Choi</a><sup>1,2</sup>, Yugyeong Jang<sup>1,2</sup>, <a href="https://designai.hanyang.ac.kr/People_Kyung-Hoon-Hyun">Kyung Hoon Hyun</a><sup>1,2,*</sup></p>
+  <p class="aff"><sup>1</sup><a href="https://designai.hanyang.ac.kr/">Design AI Lab</a>, Interior Architecture Design, Hanyang University, Seoul, Republic of Korea<br>
+  <sup>2</sup>Human-Centered AI Design Institute, Hanyang University, Seoul, Republic of Korea</p>
+  <p class="venue">* Corresponding author &nbsp;·&nbsp; May 10–14, 2027 &nbsp;·&nbsp; Pittsburgh, PA, USA</p>
+  <div class="buttons">
+    <a class="primary" href="IndeterminateIntent.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6zM14 3v6h5M9 13h7m-7 4h5"/></svg>PDF</a>
+    <a href="https://doi.org/10.1145/3856830.3876603" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M13 4h7v7M20 4 10 14M10 5H4v15h15v-6"/></svg>ACM DL</a>
+    <a href="#taxonomy"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Taxonomy</a>
+    <a href="#cite"><svg viewBox="0 0 24 24"><path d="M3 6h7v8l-5 5M3 6v8h7M14 6h7v8l-5 5M14 6v8h7"/></svg>Cite</a>
+  </div>
+</header>
+<main>
+<section class="wrap intro">
+  <div class="label">TL;DR</div>
+  <h2>AI can help designers express an idea while leaving them unsure <em>which version to choose.</em></h2>
+  <p>We examined 146 human–AI design systems to understand what changes during an interaction. Our framework separates the difficulty a designer faces from the support a system offers, then asks what remains unresolved and whether the designer can revisit earlier options.</p>
+  <figure><a href="assets/img/fig_1.png" aria-label="Enlarge figure 1"><img fetchpriority="high" src="assets/img/fig_1.png" width="2380" height="724" alt="From the first expression of intent to the alternatives still available after a choice."></a><figcaption>Fig. 1 · From the first expression of intent to the alternatives still available after a choice.</figcaption></figure>
+</section>
+<section id="problem" class="tint"><div class="wrap">
+  <div class="label">Problem</div>
+  <h2>What does “make it feel more premium” mean?</h2>
+  <p>The same request can point to different design problems. Each one calls for a different kind of support.</p>
+  <div class="grid">
+    <article><b>Finding a direction</b><p>“I’m still deciding whether premium is the right look.”</p><small>Explore contrasting directions.</small></article>
+    <article><b>Defining a threshold</b><p>“I can spot a near miss, but where does premium begin?”</p><small>Compare subtle variations.</small></article>
+    <article><b>Judging a result</b><p>“Which layout will our audience read as premium?”</p><small>Bring in audience feedback.</small></article>
+  </div>
+</div></section>
+<section class="wrap" id="framework">
+  <div class="label">Framework</div>
+  <h2>Follow one design decision through four dimensions.</h2>
+  <p>Consider a designer who sketches a lamp because its shape is hard to describe. The system generates several variations. The designer can now see the possibilities, but which one captures the idea?</p>
+  <figure><a href="assets/img/fig_2.png" aria-label="Enlarge figure 2"><img loading="lazy" src="assets/img/fig_2.png" width="2380" height="756" alt="A lamp sketch becomes a set of alternatives. The designer still has to decide which one to pursue."></a><figcaption>Fig. 2 · A lamp sketch becomes a set of alternatives. The designer still has to decide which one to pursue.</figcaption></figure>
+  <ol class="steps">
+    <li><b>Entry State</b>What is difficult to express or decide at the outset?</li>
+    <li><b>Interaction</b>What does the system let the designer do?</li>
+    <li><b>Derived State</b>What is still open after the interaction?</li>
+    <li><b>Stance</b>Can the designer return to an alternative after choosing?</li>
+  </ol>
+  <div class="gallery">
+    <div class="switch" aria-label="Explore the framework"><button>Interaction</button><button>Derived State</button><button>Stance</button></div>
+    <figure><a href="assets/img/fig_7.png" aria-label="Enlarge figure 7"><img loading="lazy" src="assets/img/fig_7.png" width="2380" height="736" alt="The twelve interaction codes cover four families of mechanisms. The same mechanism can serve several different needs."></a><figcaption>Fig. 7 · The twelve interaction codes cover four families of mechanisms. The same mechanism can serve several different needs.</figcaption></figure>
+    <figure><a href="assets/img/fig_8.png" aria-label="Enlarge figure 8"><img loading="lazy" src="assets/img/fig_8.png" width="2380" height="656" alt="A generated image can make a tacit idea visible while leaving the choice of a candidate open."></a><figcaption>Fig. 8 · A generated image can make a tacit idea visible while leaving the choice of a candidate open.</figcaption></figure>
+    <figure><a href="assets/img/fig_9.png" aria-label="Enlarge figure 9"><img loading="lazy" src="assets/img/fig_9.png" width="2380" height="584" alt="Resource keeps alternatives actionable. Resolve commits the workflow to the selected option. Either can leave questions open."></a><figcaption>Fig. 9 · Resource keeps alternatives actionable. Resolve commits the workflow to the selected option. Either can leave questions open.</figcaption></figure>
+  </div>
+</section>
+<section id="taxonomy" class="tint"><div class="wrap">
+  <div class="label">Designer indeterminacy taxonomy</div>
+  <h2>Four ways intent can be unsettled.</h2>
+  <p>We distinguish ten subtypes across four forms. Several can coexist in the same design episode. Select a form to see how it was coded at entry.</p>
+  <div class="explorer">
+    <div class="switch" aria-label="Forms of indeterminacy"><button>Ambiguity</button><button>Vagueness</button><button>Uncertainty</button><button>Tacitness</button></div>
+    <article class="form"><div><h3>Which interpretation fits?</h3><p>A sketch may allow several readings, or the designer may still be choosing which alternative matches the intended result.</p><small>58 of 146 systems at entry</small></div><ul><li><b>A1</b> Multiple Readings</li><li><b>A2</b> Referent or Alternative Selection</li></ul></article>
+    <article class="form"><div><h3>How much is enough?</h3><p>The desired quality is recognizable, but its boundary, precision, or degree remains open.</p><small>76 of 146 systems at entry</small></div><ul><li><b>V1</b> Approximate Search</li><li><b>V2</b> Specification Resolution</li><li><b>V3</b> Graded Preference</li></ul></article>
+    <article class="form"><div><h3>What do I want, and how can I tell?</h3><p>A designer may still be forming a direction or may lack the evidence needed to judge a particular result.</p><small>126 of 146 systems at entry</small></div><ul><li><b>U1</b> Direction Not Yet Formed</li><li><b>U2</b> Insufficient Grounds</li></ul></article>
+    <article class="form"><div><h3>How do I express what I know?</h3><p>An experienced judgment or a gesture can carry knowledge that is difficult to express through the inputs a system accepts.</p><small>125 of 146 systems at entry</small></div><ul><li><b>T1</b> Expertise</li><li><b>T2</b> Nonverbal / Embodied Knowing</li><li><b>T3</b> Representation Form</li></ul></article>
+  </div>
+  <figure><a href="assets/img/fig_6.png" aria-label="Enlarge figure 6"><img loading="lazy" src="assets/img/fig_6.png" width="2380" height="852" alt="Ambiguity, vagueness, uncertainty, and tacitness can overlap within a single episode."></a><figcaption>Fig. 6 · Ambiguity, vagueness, uncertainty, and tacitness can overlap within a single episode.</figcaption></figure>
+  <details class="more"><summary>View both taxonomies and all 12 interaction codes</summary>
+    <figure><a href="assets/img/fig_5.png" aria-label="Enlarge figure 5"><img loading="lazy" src="assets/img/fig_5.png" width="2380" height="1704" alt="The designer taxonomy describes the difficulty. The interaction taxonomy describes the mechanisms the system provides."></a><figcaption>Fig. 5 · The designer taxonomy describes the difficulty. The interaction taxonomy describes the mechanisms the system provides.</figcaption></figure>
+  </details>
+</div></section>
+<section class="wrap" id="method">
+  <div class="label">Method</div>
+  <h2>From 1,091 records to 146 systems.</h2>
+  <p>We developed a codebook from theory and refined the distinctions through design sessions and codebook reviews with five design professionals. We then applied the framework to published accounts of systems across nine design domains.</p>
+  <figure><a href="assets/img/fig_3.png" aria-label="Enlarge figure 3"><img loading="lazy" src="assets/img/fig_3.png" width="2380" height="1012" alt="Corpus selection, formative refinement with five design professionals, and coding of the 146 systems."></a><figcaption>Fig. 3 · Corpus selection, formative refinement with five design professionals, and coding of the 146 systems.</figcaption></figure>
+  <aside>We coded the evidence in each paper. The counts describe reported workflows and cannot establish what individual designers were thinking or whether a feature improved their decisions.</aside>
+</section>
+<section id="findings" class="tint"><div class="wrap">
+  <div class="label">Findings</div>
+  <h2>Generating options was more common than helping people judge them.</h2>
+  <div class="grid results">
+    <article><strong>144 <small>/ 146</small></strong>systems had at least two subtypes of indeterminacy at entry.</article>
+    <article><strong>111 <small>/ 146</small></strong>systems presented candidates for designers to consider.</article>
+    <article><strong>51 <small>/ 111</small></strong>of those systems also reported support for revealing or verifying information.</article>
+  </div>
+  <div class="gallery">
+    <div class="switch" aria-label="Findings figures"><button>Judgment support</button><button>Interactions</button><button>State changes</button><button>Configurations</button></div>
+    <figure><a href="assets/img/fig_12.png" aria-label="Enlarge figure 12"><img loading="lazy" src="assets/img/fig_12.png" width="2380" height="740" alt="Of the 74 systems where designers lacked grounds for judgment at entry, 28 reported no Reveal &amp; Verify mechanism."></a><figcaption>Fig. 12 · Of the 74 systems where designers lacked grounds for judgment at entry, 28 reported no Reveal &amp; Verify mechanism.</figcaption></figure>
+    <figure><a href="assets/img/fig_11.png" aria-label="Enlarge figure 11"><img loading="lazy" src="assets/img/fig_11.png" width="2380" height="804" alt="Candidate presentation appears across all four primary entry forms. The ambiguity and vagueness groups each contain only eleven systems."></a><figcaption>Fig. 11 · Candidate presentation appears across all four primary entry forms. The ambiguity and vagueness groups each contain only eleven systems.</figcaption></figure>
+    <figure><a href="assets/img/fig_13.png" aria-label="Enlarge figure 13"><img loading="lazy" src="assets/img/fig_13.png" width="2380" height="916" alt="Difficulty expressing intent appears less often after interaction. Unresolved selection among alternatives appears more often."></a><figcaption>Fig. 13 · Difficulty expressing intent appears less often after interaction. Unresolved selection among alternatives appears more often.</figcaption></figure>
+    <figure><a href="assets/img/fig_14.png" aria-label="Enlarge figure 14"><img loading="lazy" src="assets/img/fig_14.png" width="2380" height="1092" alt="The ribbons connect entry forms to the combinations of difficulties that remain. Each system contributes a total weight of one."></a><figcaption>Fig. 14 · The ribbons connect entry forms to the combinations of difficulties that remain. Each system contributes a total weight of one.</figcaption></figure>
+  </div>
+</div></section>
+<section class="wrap">
+  <div class="label">Design implications</div>
+  <h2>What happens after the first choice?</h2>
+  <p>Can people compare candidates on the properties they care about? What evidence helps them judge a result? Can they reopen an earlier branch without starting over? These questions suggest priorities for future system design and evaluation.</p>
+  <figure><a href="assets/img/fig_16.png" aria-label="Enlarge figure 16"><img loading="lazy" src="assets/img/fig_16.png" width="2380" height="748" alt="Three priorities for evaluation in future systems — comparison, evidence for judgment, and continued access to alternatives."></a><figcaption>Fig. 16 · Three priorities for evaluation in future systems — comparison, evidence for judgment, and continued access to alternatives.</figcaption></figure>
+</section>
+<section id="cite" class="tint"><div class="wrap">
+  <div class="citehead"><h2>BibTeX</h2><button id="copy" type="button" aria-live="polite">Copy BibTeX</button></div>
+  <pre><code id="bib">@inproceedings{choi2027indeterminate,
+  title     = {Indeterminate Intent: A Taxonomy of Designer States and System Interactions in Human–{AI} Design},
+  author    = {Choi, Jiin and Jang, Yugyeong and Hyun, Kyung Hoon},
+  booktitle = {Proceedings of the 2027 CHI Conference on Human Factors in Computing Systems},
+  year      = {2027},
+  publisher = {Association for Computing Machinery},
+  numpages  = {28},
+  doi       = {10.1145/3856830.3876603}
+}</code></pre>
+  <aside>CHI ’27 &nbsp;·&nbsp; <a href="https://doi.org/10.1145/3856830.3876603">DOI 10.1145/3856830.3876603 ↗</a></aside>
+</div></section>
+</main>
+<footer class="wrap"><a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="18" height="18">Indeterminate Intent</a><span>Paper and figures © 2027 Choi, Jang &amp; Hyun · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></span></footer>
+<dialog id="viewer" aria-label="Enlarged paper figure"><button aria-label="Close figure">×</button><img alt=""></dialog>
+</body>
+</html>
