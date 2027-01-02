@@ -1,3 +1,14 @@
+document.querySelectorAll('.reel img').forEach(image => {
+  function useNativeEmoji() {
+    const frame = document.createElement('span');
+    frame.style.cssText = image.style.cssText;
+    frame.textContent = image.alt;
+    image.replaceWith(frame);
+  }
+  if (image.complete && !image.naturalWidth) useNativeEmoji();
+  else image.addEventListener('error',useNativeEmoji,{once:true});
+});
+
 const related = document.querySelector('#related');
 document.addEventListener('click', event => {
   if (!related.contains(event.target) || event.target.closest('a')) related.open = false;
@@ -52,13 +63,79 @@ copy.addEventListener('click', async () => {
   }
   setTimeout(() => {copy.textContent = 'Copy BibTeX'}, 2200);
 });
+const hoverMode = matchMedia('(hover:hover) and (pointer:fine) and (min-width:700px)');
+const tip = document.createElement('div');
+tip.className = 'figure-tip';
+tip.id = 'figure-tip';
+tip.setAttribute('role','tooltip');
+tip.hidden = true;
+document.body.append(tip);
+let activeRegion;
+
+function dismiss(button) {
+  if (!activeRegion || activeRegion !== button) return;
+  activeRegion.removeAttribute('aria-describedby');
+  tip.hidden = true;
+  activeRegion = null;
+}
+
+function positionTip() {
+  if (!activeRegion) return;
+  const box = activeRegion.getBoundingClientRect();
+  const gap = 12;
+  const right = box.left + box.right <= innerWidth;
+  const space = right ? innerWidth - box.right : box.left;
+  tip.style.width = Math.min(300,space - 2*gap)+'px';
+  tip.style.left = (right ? box.right + gap : box.left - gap - tip.offsetWidth)+'px';
+  const top = box.top + (box.height - tip.offsetHeight)/2;
+  tip.style.top = Math.max(54,Math.min(top,innerHeight - tip.offsetHeight - gap))+'px';
+}
+
+function preview(button) {
+  dismiss(activeRegion);
+  activeRegion = button;
+  const i = columns.indexOf(button);
+  const heading = document.createElement('strong');
+  heading.textContent = button.getAttribute('aria-label');
+  const detail = document.createElement('p');
+  tip.replaceChildren(heading,detail);
+  if (i >= 0) {
+    const panel = document.getElementById(button.getAttribute('aria-controls'));
+    detail.textContent = panel.querySelector('p').textContent;
+    tip.append(panel.querySelector('small').cloneNode(true));
+  } else {
+    detail.textContent = examples[rows.indexOf(button)][1];
+  }
+  button.setAttribute('aria-describedby',tip.id);
+  tip.hidden = false;
+  positionTip();
+}
+window.addEventListener('scroll',positionTip,{passive:true});
+window.addEventListener('resize',positionTip);
+hoverMode.addEventListener('change',()=>dismiss(activeRegion));
+document.addEventListener('keydown',event=>{
+  if (event.key === 'Escape') dismiss(activeRegion);
+});
+
 // Coordinates are percentages of each original figure, independent of its display size.
 function region(figure, label, left, top, width, height, onSelect) {
   const button = document.createElement('button');
   button.type = 'button';
   button.setAttribute('aria-label', label);
   Object.assign(button.style, {left:left+'%',top:top+'%',width:width+'%',height:height+'%'});
-  button.addEventListener('click',onSelect);
+  button.addEventListener('click', () => {
+    if (hoverMode.matches) return preview(button);
+    onSelect();
+    document.querySelector(figure === 6 ? '.explorer' : '.example').scrollIntoView({block:'nearest'});
+  });
+  button.addEventListener('pointerenter', event => {
+    if (event.pointerType !== 'touch' && hoverMode.matches) preview(button);
+  });
+  button.addEventListener('focus', () => {
+    if (hoverMode.matches && button.matches(':focus-visible')) preview(button);
+  });
+  button.addEventListener('pointerleave', () => dismiss(button));
+  button.addEventListener('blur', () => dismiss(button));
   document.querySelector('#diagram-'+figure+' .map').append(button);
   return button;
 }
@@ -96,9 +173,6 @@ const rows = examples.map(([name],i)=>{
   const bounds = i<4 ? [1,12.7+i*14.45,47.8,12.3]
     : i<8 ? [51.3,12.55+(i-4)*13.55,47.7,i===7?15.7:12.3]
     : [0.4+(i-8)*25.1,83.2,24.5,15.8];
-  return region(5,name,...bounds,()=>{
-    showExample(i);
-    example.scrollIntoView({block:'nearest'});
-  });
+  return region(5,name,...bounds,()=>showExample(i));
 });
 showExample(4);
