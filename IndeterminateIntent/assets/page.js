@@ -34,7 +34,7 @@ document.querySelectorAll('figure a').forEach(link => {
     event.preventDefault();
     const image = viewer.querySelector('img');
     image.src = link.href;
-    image.alt = link.querySelector('img').alt;
+    image.alt = link.closest('figure').querySelector('img').alt;
     viewer.showModal();
   });
 });
@@ -52,3 +52,53 @@ copy.addEventListener('click', async () => {
   }
   setTimeout(() => {copy.textContent = 'Copy BibTeX'}, 2200);
 });
+// Coordinates are percentages of each original figure, independent of its display size.
+function region(figure, label, left, top, width, height, onSelect) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.setAttribute('aria-label', label);
+  Object.assign(button.style, {left:left+'%',top:top+'%',width:width+'%',height:height+'%'});
+  button.addEventListener('click',onSelect);
+  document.querySelector('#diagram-'+figure+' .map').append(button);
+  return button;
+}
+
+const forms = [...document.querySelectorAll('.explorer .switch button')];
+const columns = forms.map((form,i) => {
+  const column = region(6,form.textContent,8.1+i*21.15,8.1,20.1,71.5,()=>form.click());
+  column.setAttribute('aria-controls',form.getAttribute('aria-controls'));
+  form.addEventListener('click',()=>columns.forEach((c,j)=>c.setAttribute('aria-pressed',i===j)));
+  return column;
+});
+forms[0].click();
+
+const examples = [
+  ['Ambiguity','“Light” might refer to color or weight. The designer needs to choose between distinct readings.'],
+  ['Vagueness','The designer means a lighter color. How pale should it be?'],
+  ['Uncertainty','The designer has two palettes but lacks evidence about how each will look in daylight.'],
+  ['Tacitness','The designer recognizes the right finish in a sample but struggles to describe it in words.'],
+  ['Clarify & Select','The system asks whether “light” means a paler color or less weight, then presents alternatives.'],
+  ['Approximate & Tune','A continuous slider lets the designer compare small changes in brightness.'],
+  ['Reveal & Verify','The system previews the same palette under several lighting conditions so the designer can check a choice.'],
+  ['Externalize & Elicit','The designer points to a sample. The system generates variations that make the preferred qualities easier to express.'],
+  ['Entry State','Before the interaction, “light” has several possible meanings. We code which questions are still open.'],
+  ['Interaction','The system presents two interpretations. We record the mechanism it offers, independently of the designer’s state.'],
+  ['Derived State','After choosing color over weight, the designer still has to decide how pale the color should be.'],
+  ['Stance','Can the designer return to an earlier interpretation, or has the system fixed the choice?']
+];
+const example = document.querySelector('.example');
+function showExample(i) {
+  rows.forEach((row,j)=>row.setAttribute('aria-pressed',i===j));
+  example.querySelector('h3').textContent = examples[i][0];
+  example.querySelector('p').textContent = examples[i][1];
+}
+const rows = examples.map(([name],i)=>{
+  const bounds = i<4 ? [1,12.7+i*14.45,47.8,12.3]
+    : i<8 ? [51.3,12.55+(i-4)*13.55,47.7,i===7?15.7:12.3]
+    : [0.4+(i-8)*25.1,83.2,24.5,15.8];
+  return region(5,name,...bounds,()=>{
+    showExample(i);
+    example.scrollIntoView({block:'nearest'});
+  });
+});
+showExample(4);
